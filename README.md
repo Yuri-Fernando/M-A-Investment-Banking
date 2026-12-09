@@ -965,6 +965,4 @@ Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
 
 ## Licença
 
-Sem licença definida no repositório; todos os direitos reservados ao autor.
-
-As referências públicas e os dados eventualmente importados mantêm suas condições próprias de uso. Nenhum dataset proprietário ou material de cliente integra a demonstração.
+MIT — ver [LICENSE](LICENSE).
