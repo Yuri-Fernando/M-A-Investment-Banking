@@ -1,6 +1,6 @@
-# 🏦 M&A Investment Banking — DealLab Brazil
+# 🏦 M&A Investment Banking — DealLab Brazil: bancada reproduzível de M&A, das demonstrações financeiras ao pacote de decisão
 
-### Python 3.10 · Financial Modelling · DCF/WACC · Quality of Earnings · Deal Structuring · Streamlit · Excel · PowerPoint
+### Python 3.10 · Modelagem financeira · DCF/WACC · Quality of Earnings · Estruturação de transação · Streamlit · Excel · PowerPoint · SQLite
 
 ![M&A DealLab Brazil: modelagem financeira, valuation e execução simulada](docs/assets/hero.png)
 
@@ -19,7 +19,7 @@ Uma bancada analítica para conectar **demonstrações financeiras, projeções,
 
 ## Status
 
-🟢 **MVP local funcional, com o fluxo sintético de ponta a ponta implementado e validado.** Dados reais de mercado e uso em produção possuem limites próprios, descritos adiante.
+🟡 **MVP técnico funcional — v1.0.0: fluxo sintético de ponta a ponta implementado e validado localmente (69 testes, Ruff, Excel e PowerPoint nativos).** Dados reais de mercado e uso em produção possuem limites próprios, descritos adiante.
 
 | Área | Estado atual | Evidência |
 |---|---|---|
@@ -58,6 +58,8 @@ O DealLab trata essas passagens como contratos verificáveis:
 
 O objetivo é tornar o raciocínio financeiro **defensável, rastreável e executável**, incluindo os resultados desfavoráveis e as informações ausentes.
 
+---
+
 ## 🌱 Como nasceu
 
 O ponto de partida foi uma pergunta técnica: **como transformar um caso de M&A em um sistema reproduzível, sem reduzir o projeto a uma planilha isolada ou a um dashboard com números estáticos?**
@@ -80,6 +82,8 @@ Dashboard / Excel / PDF / PowerPoint / SQLite
 
 A decisão de usar uma empresa fictícia permite demonstrar o fluxo inteiro sem expor informações de clientes e sem atribuir dados privados a uma companhia real.
 
+---
+
 ## 🎯 Objetivos
 
 - Reconciliar demonstrações financeiras antes de utilizá-las em decisões.
@@ -95,6 +99,8 @@ A decisão de usar uma empresa fictícia permite demonstrar o fluxo inteiro sem 
 - Gerar materiais editáveis e arquivos verificáveis a partir de uma única execução.
 - Manter dados faltantes e riscos pendentes visíveis.
 
+---
+
 ## 🔬 Linha de pesquisa e desenvolvimento
 
 O projeto reúne quatro frentes complementares:
@@ -107,40 +113,6 @@ O projeto reúne quatro frentes complementares:
 | Reprodutibilidade | É possível explicar e reconstruir um número do relatório? | Snapshots, registro de métricas, fórmulas, hashes e testes |
 
 A busca local de evidências e o Monte Carlo são recursos auxiliares. O projeto não depende de um LLM para calcular, aprovar ajustes ou formular uma resposta financeira.
-
----
-
-## 🖼️ Visão da solução
-
-### Dashboard executivo
-
-Indicadores LTM, valor standalone, cenários, proposta ilustrativa e condições pendentes na mesma interface.
-
-![Dashboard executivo real com indicadores financeiros e decisão condicional](docs/assets/dashboard-overview.png)
-
-### Valuation e sensibilidades
-
-O cenário selecionado altera as projeções e a avaliação. A matriz WACC × crescimento terminal e os stresses operacionais usam o mesmo motor financeiro.
-
-![Tela real de valuation com DCF, matriz de sensibilidade e stress operacional](docs/assets/dashboard-valuation.png)
-
-### Estrutura da transação
-
-A ponte de preço mantém EV, dívida, caixa, equity e composição da contraprestação separados.
-
-![Tela real da estrutura da transação e da ponte de EV para equity](docs/assets/dashboard-transaction.png)
-
-### Excel e materiais editáveis
-
-| DCF no Excel gerado | Checagens contábeis no Excel |
-|---|---|
-| ![Aba real de DCF exportada pelo Excel](docs/assets/excel-dcf.png) | ![Aba real de checagens do modelo financeiro](docs/assets/excel-checks.png) |
-
-| CIM: valuation do caso | Management presentation |
-|---|---|
-| ![Slide do CIM renderizado no PowerPoint](docs/assets/cim-valuation.png) | ![Capa do management deck renderizada no PowerPoint](docs/assets/management-cover.png) |
-
-As prévias do Office foram produzidas por abertura e renderização nativa dos arquivos, sem recriar uma interface fictícia.
 
 ---
 
@@ -392,53 +364,7 @@ Referências e contrato: [dados públicos](docs/PUBLIC_DATA.md) e [fontes metodo
 
 ---
 
-## 📊 Resultados reproduzidos
-
-Todos os valores abaixo pertencem ao caso sintético. Os valores completos estão em [model_reference.json](docs/evidence/model_reference.json).
-
-### Histórico e preço
-
-| Métrica | R$ mi |
-|---|---:|
-| Receita líquida FY2025 | 88,000 |
-| EBITDA FY2025 reportado | 19,000 |
-| Lucro líquido FY2025 | 8,580 |
-| Receita LTM setembro/2026 | 99,000 |
-| EBITDA LTM setembro/2026 | 21,600 |
-| EBIT LTM setembro/2026 | 17,800 |
-| Lucro líquido LTM setembro/2026 | 9,966 |
-| Dívida financeira em 30/09/2026 | 18,000 |
-| Caixa em 30/09/2026 | 11,000 |
-| Dívida financeira líquida | 7,000 |
-| NWC operacional / contratual ilustrativo | 8,000 / 10,000 |
-| Receita FY2026E | 101,000 |
-| Equity de um bid EV de 160, antes do true-up | 153,000 |
-
-### Valuation standalone
-
-![Resultados do DCF por cenário e comparação com o bid ilustrativo](docs/assets/valuation-scenarios.png)
-
-| Cenário | Crescimento inicial 2027 | Margem EBITDA terminal | Capex/receita | NWC/receita | DCF EV, R$ mi |
-|---|---:|---:|---:|---:|---:|
-| Downside | 5% | 17% | 8% | 11% | 40,63 |
-| Base | 12% | 22% | 6% | 9% | 104,54 |
-| Upside | 18% | 25% | 5% | 7% | 164,51 |
-
-Premissas ilustrativas compartilhadas: **WACC 15,316%**, imposto simplificado 34% e crescimento terminal 4%. Essas taxas não são cotações de mercado nem conclusões tributárias sobre uma empresa real.
-
-O cenário base fica abaixo do bid EV de R$160 mi. A regra analítica do caso retorna:
-
-| Condição | Sinal analítico |
-|---|---|
-| EV standalone abaixo de 80% do bid | `WALK_AWAY` |
-| EV entre 80% do bid e o próprio bid | `RENEGOTIATE` |
-| EV igual ou acima do bid | `PROCEED_CONDITIONAL` |
-
-A regra não substitui um comitê e não remove pendências de DD. A diferença de preço e o resultado desfavorável do cenário base permanecem visíveis.
-
----
-
-## 🧪 Verificação e validação
+## 🧠 Verificação e validação
 
 | Camada | O que foi verificado | Resultado registrado |
 |---|---|---|
@@ -498,7 +424,162 @@ Evidências e comandos: [VALIDATION.md](docs/VALIDATION.md).
 
 A demo não depende de Docker, Excel, PowerPoint, GPU, credenciais ou um serviço de IA. O Office é necessário apenas para repetir a verificação nativa e suas capturas; os arquivos são gerados pelas bibliotecas Python.
 
-## 🚀 Execução rápida
+---
+
+## 📊 Resultados reproduzidos
+
+Todos os valores abaixo pertencem ao caso sintético. Os valores completos estão em [model_reference.json](docs/evidence/model_reference.json).
+
+### Histórico e preço
+
+| Métrica | R$ mi |
+|---|---:|
+| Receita líquida FY2025 | 88,000 |
+| EBITDA FY2025 reportado | 19,000 |
+| Lucro líquido FY2025 | 8,580 |
+| Receita LTM setembro/2026 | 99,000 |
+| EBITDA LTM setembro/2026 | 21,600 |
+| EBIT LTM setembro/2026 | 17,800 |
+| Lucro líquido LTM setembro/2026 | 9,966 |
+| Dívida financeira em 30/09/2026 | 18,000 |
+| Caixa em 30/09/2026 | 11,000 |
+| Dívida financeira líquida | 7,000 |
+| NWC operacional / contratual ilustrativo | 8,000 / 10,000 |
+| Receita FY2026E | 101,000 |
+| Equity de um bid EV de 160, antes do true-up | 153,000 |
+
+### Valuation standalone
+
+![Resultados do DCF por cenário e comparação com o bid ilustrativo](docs/assets/valuation-scenarios.png)
+
+| Cenário | Crescimento inicial 2027 | Margem EBITDA terminal | Capex/receita | NWC/receita | DCF EV, R$ mi |
+|---|---:|---:|---:|---:|---:|
+| Downside | 5% | 17% | 8% | 11% | 40,63 |
+| Base | 12% | 22% | 6% | 9% | 104,54 |
+| Upside | 18% | 25% | 5% | 7% | 164,51 |
+
+Premissas ilustrativas compartilhadas: **WACC 15,316%**, imposto simplificado 34% e crescimento terminal 4%. Essas taxas não são cotações de mercado nem conclusões tributárias sobre uma empresa real.
+
+O cenário base fica abaixo do bid EV de R$160 mi. A regra analítica do caso retorna:
+
+| Condição | Sinal analítico |
+|---|---|
+| EV standalone abaixo de 80% do bid | `WALK_AWAY` |
+| EV entre 80% do bid e o próprio bid | `RENEGOTIATE` |
+| EV igual ou acima do bid | `PROCEED_CONDITIONAL` |
+
+A regra não substitui um comitê e não remove pendências de DD. A diferença de preço e o resultado desfavorável do cenário base permanecem visíveis.
+
+---
+
+## 🖼️ Evidências — visão da solução
+
+### Dashboard executivo
+
+Indicadores LTM, valor standalone, cenários, proposta ilustrativa e condições pendentes na mesma interface.
+
+![Dashboard executivo real com indicadores financeiros e decisão condicional](docs/assets/dashboard-overview.png)
+
+### Valuation e sensibilidades
+
+O cenário selecionado altera as projeções e a avaliação. A matriz WACC × crescimento terminal e os stresses operacionais usam o mesmo motor financeiro.
+
+![Tela real de valuation com DCF, matriz de sensibilidade e stress operacional](docs/assets/dashboard-valuation.png)
+
+### Estrutura da transação
+
+A ponte de preço mantém EV, dívida, caixa, equity e composição da contraprestação separados.
+
+![Tela real da estrutura da transação e da ponte de EV para equity](docs/assets/dashboard-transaction.png)
+
+### Excel e materiais editáveis
+
+| DCF no Excel gerado | Checagens contábeis no Excel |
+|---|---|
+| ![Aba real de DCF exportada pelo Excel](docs/assets/excel-dcf.png) | ![Aba real de checagens do modelo financeiro](docs/assets/excel-checks.png) |
+
+| CIM: valuation do caso | Management presentation |
+|---|---|
+| ![Slide do CIM renderizado no PowerPoint](docs/assets/cim-valuation.png) | ![Capa do management deck renderizada no PowerPoint](docs/assets/management-cover.png) |
+
+As prévias do Office foram produzidas por abertura e renderização nativa dos arquivos, sem recriar uma interface fictícia.
+
+---
+
+## 🚀 Aplicações
+
+- Laboratório local de modelagem e validação financeira.
+- Estudo de estruturas de preço em transações hipotéticas.
+- Comparação de premissas e cenários em um caso reproduzível.
+- Geração consistente de materiais analíticos.
+- Pesquisa de controles de dados e rastreabilidade em modelos financeiros.
+- Base técnica para evoluções que recebam dados autorizados e controles adequados.
+
+---
+
+## 🔭 Visão de longo prazo
+
+A evolução parte do motor financeiro existente e de dados verificáveis:
+
+```text
+DealLab Core
+   ├── Dados públicos point-in-time e revisão contábil por emissor
+   ├── NWC mensal e políticas contratuais mais completas
+   ├── Receitas por cliente e análise de retenção/coortes
+   ├── Revisão persistente e auditoria de acesso ao VDR
+   ├── Calibração e validação de distribuições de stress
+   └── Segurança, operação e implantação com escopo próprio
+```
+
+Integração disponível e implantação validada permanecem estados diferentes. Uma interface com bom acabamento não transforma o caso em sistema pronto para dados confidenciais reais.
+
+---
+
+## 🗺️ Roadmap
+
+- [x] Ingestão e conciliação das fixtures.
+- [x] Histórico, LTM e QoE com evidência.
+- [x] Forecast integrado e cenários.
+- [x] DCF datado, terminal normalizado e sensibilidades.
+- [x] EV/equity e mecanismos de contraprestação.
+- [x] Workflow e materiais simulados.
+- [x] Dashboard, Excel, PDF, PPTX, HTML e SQLite.
+- [x] Testes, verificação de fórmulas e renderização nativa.
+- [x] Documentação visual e CI Linux/Windows.
+- [ ] Completar snapshots públicos históricos e política de leases por emissor.
+- [ ] Integrar NWC mensal e dados de clientes com proveniência.
+- [ ] Persistir revisão e auditoria de acesso com autenticação real.
+- [ ] Calibrar incerteza e ampliar modelos de financiamento/tributação.
+- [ ] Validar runtime Docker e implantação com requisitos próprios.
+
+---
+
+## 🕓 Histórico e Mudanças
+
+| Versão | Data | O que mudou |
+|---|---|---|
+| 1.0.0 | 2026-11-11 | Primeira versão funcional: ingestão e hashes das sete fixtures, conciliação histórica, LTM, QoE, forecast integrado, FCFF DCF, ponte EV/equity, workflow simulado, Excel de 33 abas por cenário, PDF/CIM/management deck, dashboard Streamlit, CI Linux/Windows |
+
+Detalhes em [CHANGELOG.md](CHANGELOG.md).
+
+---
+
+## 🔮 Próximos Passos
+
+**Concluídos na v1.0.0** ✅ — itens marcados no Roadmap: ingestão e conciliação, LTM/QoE, forecast, DCF, EV/equity, workflow, materiais, testes e CI.
+
+**Dependem de dados ou ambiente externos**
+- Completar snapshots públicos históricos e política de leases por emissor (dados CVM point-in-time).
+- Integrar NWC mensal e dados de clientes com proveniência.
+
+**Próximos técnicos**
+- Persistir revisão e auditoria de acesso com autenticação real.
+- Calibrar incerteza e ampliar modelos de financiamento/tributação.
+- Validar runtime Docker e implantação com requisitos próprios.
+
+---
+
+## ⚡ Execução rápida
 
 ### Pré-requisito
 
@@ -565,6 +646,8 @@ py -3.10 -m ruff check src tests scripts
 
 A variável de pytest evita carregar plugins globais alheios ao projeto. Não pula os testes da aplicação.
 
+---
+
 ## 🖥️ Áreas do dashboard
 
 | Área | O que apresenta |
@@ -582,6 +665,8 @@ A variável de pytest evita carregar plugins globais alheios ao projeto. Não pu
 | Pesquisa opcional | Monte Carlo ilustrativo e limites dos dados |
 
 Os controles de premissas acompanham o cenário selecionado. Valores inválidos exibem erro e impedem o cálculo/exportação.
+
+---
 
 ## ⌨️ CLI e customização
 
@@ -641,6 +726,8 @@ A identificação é parte da simulação, não uma autenticação profissional.
 ### Peers completos
 
 `--peers peers.json` aceita dados externos completos, em BRL, com datas e proveniência. O contrato e suas exclusões estão em [PUBLIC_DATA.md](docs/PUBLIC_DATA.md). Não é uma autorização para preencher ausências com zero.
+
+---
 
 ## 🧩 Uso como biblioteca
 
@@ -734,6 +821,8 @@ docker run --rm -p 127.0.0.1:8501:8501 ma-deallab
 
 **Limite de evidência:** a configuração está presente; build e execução Docker não fazem parte da validação local registrada. A demonstração principal é o CLI/Streamlit diretamente no Python 3.10.
 
+---
+
 ## 🖼️ Reproduzir as imagens e a verificação nativa
 
 Figuras e capa são derivadas do motor; screenshots são capturas reais da aplicação:
@@ -752,6 +841,8 @@ py -3.10 scripts/capture_readme_office.py outputs/<run_id> --native-render-dir o
 ```
 
 O verificador recalcula cópias temporárias das planilhas e abre apenas as apresentações geradas. As evidências ficam fora do diretório imutável do run. Documentação e Office são extras opcionais; não são requisitos para rodar a demo.
+
+---
 
 ## 🗂️ Estrutura do repositório
 
@@ -783,7 +874,40 @@ O verificador recalcula cópias temporárias das planilhas e abre apenas as apre
 └── run_dashboard.ps1
 ```
 
-## 🚧 Limitações e escopo
+---
+
+## 📚 Documentação
+
+| Documento | Conteúdo |
+|---|---|
+| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Dependências, contratos, persistência e decisões |
+| [MODEL_POLICY.md](docs/MODEL_POLICY.md) | Convenções e fórmulas implementadas |
+| [DEAL_CASE.md](docs/DEAL_CASE.md) | Caso sintético e demonstrações de referência |
+| [PUBLIC_DATA.md](docs/PUBLIC_DATA.md) | CVM, datas e contrato de comparáveis |
+| [API_REFERENCE.md](docs/API_REFERENCE.md) | Funções públicas, inputs e unidades |
+| [VALIDATION.md](docs/VALIDATION.md) | Testes, evidência e limites do que foi verificado |
+| [RUNBOOK.md](docs/RUNBOOK.md) | Execução, customização e solução de erros |
+| [DEAL_PROCESS.md](docs/DEAL_PROCESS.md) | Etapas e controles da simulação |
+| [DUE_DILIGENCE.md](docs/DUE_DILIGENCE.md) | Earnings, NWC, dívida e riscos |
+| [DOCUMENTS_AND_PRESENTATIONS.md](docs/DOCUMENTS_AND_PRESENTATIONS.md) | Contratos dos materiais gerados |
+| [RESEARCH_SOURCES.md](docs/RESEARCH_SOURCES.md) | Referências metodológicas e fontes oficiais |
+| [FINANCIAL_MODEL.md](docs/FINANCIAL_MODEL.md) | Resumo do modelo financeiro |
+| [COMPLIANCE_AND_LIMITS.md](docs/COMPLIANCE_AND_LIMITS.md) | Conformidade e limites de uso |
+| [CHANGELOG.md](CHANGELOG.md) | Histórico técnico da versão |
+| [templates/](templates/) | Estruturas de documentos para revisão |
+| [docs/evidence/](docs/evidence/) | Valores e validações reproduzíveis |
+
+---
+
+## 🧹 Política de versionamento
+
+O repositório contém código, testes, configurações, fixtures sintéticas, templates e documentação técnica selecionada.
+
+O `.gitignore` exclui brainstorms, adendos, ideias, arquivos de preparação pessoal, ZIPs, caches, ambientes locais, credenciais, dados públicos brutos e pacotes gerados em `outputs/`. As imagens e evidências pequenas em `docs/` são seleções deliberadas para documentar o comportamento real.
+
+---
+
+## ⚠️ Limitações e escopo
 
 | Limitação | Implicação prática |
 |---|---|
@@ -803,73 +927,44 @@ O verificador recalcula cópias temporárias das planilhas e abre apenas as apre
 
 Os bytes de PDF/PPTX podem variar por timestamp, fontes e plataforma. A reprodutibilidade prometida é a dos **inputs, premissas, código e resultados numéricos** do run.
 
-## 🚀 Aplicações
+---
 
-- Laboratório local de modelagem e validação financeira.
-- Estudo de estruturas de preço em transações hipotéticas.
-- Comparação de premissas e cenários em um caso reproduzível.
-- Geração consistente de materiais analíticos.
-- Pesquisa de controles de dados e rastreabilidade em modelos financeiros.
-- Base técnica para evoluções que recebam dados autorizados e controles adequados.
+## Status
 
-## 🔭 Visão de longo prazo
+🟡 **MVP técnico funcional — v1.0.0.** O fluxo sintético completo (dados → conciliação → valuation → estrutura da transação → materiais) está implementado e validado localmente; comparáveis reais, NWC mensal, auditoria persistente e implantação produtiva ficam fora desta versão.
 
-A evolução parte do motor financeiro existente e de dados verificáveis:
+---
 
-```text
-DealLab Core
-   ├── Dados públicos point-in-time e revisão contábil por emissor
-   ├── NWC mensal e políticas contratuais mais completas
-   ├── Receitas por cliente e análise de retenção/coortes
-   ├── Revisão persistente e auditoria de acesso ao VDR
-   ├── Calibração e validação de distribuições de stress
-   └── Segurança, operação e implantação com escopo próprio
-```
+## Contexto / Observações
 
-Integração disponível e implantação validada permanecem estados diferentes. Uma interface com bom acabamento não transforma o caso em sistema pronto para dados confidenciais reais.
+- Peça de portfólio e pesquisa, não afiliada a banco, assessoria ou empresa real. O caso **Project Aurora / NexaOps Analytics Ltda.** é fictício.
+- Os resultados numéricos descrevem o caso sintético e não são recomendação de investimento, laudo de avaliação ou auditoria contábil.
+- Não incluídos no repositório: brainstorms, arquivos de preparação, dados públicos brutos e pacotes gerados em `outputs/` (ver Política de versionamento).
 
-## 🗺️ Roadmap
+---
 
-- [x] Ingestão e conciliação das fixtures.
-- [x] Histórico, LTM e QoE com evidência.
-- [x] Forecast integrado e cenários.
-- [x] DCF datado, terminal normalizado e sensibilidades.
-- [x] EV/equity e mecanismos de contraprestação.
-- [x] Workflow e materiais simulados.
-- [x] Dashboard, Excel, PDF, PPTX, HTML e SQLite.
-- [x] Testes, verificação de fórmulas e renderização nativa.
-- [x] Documentação visual e CI Linux/Windows.
-- [ ] Completar snapshots públicos históricos e política de leases por emissor.
-- [ ] Integrar NWC mensal e dados de clientes com proveniência.
-- [ ] Persistir revisão e auditoria de acesso com autenticação real.
-- [ ] Calibrar incerteza e ampliar modelos de financiamento/tributação.
-- [ ] Validar runtime Docker e implantação com requisitos próprios.
+## 🔗 Projetos Relacionados
 
-## 📚 Documentação
-
-| Documento | Conteúdo |
+| Projeto | Relação |
 |---|---|
-| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Dependências, contratos, persistência e decisões |
-| [MODEL_POLICY.md](docs/MODEL_POLICY.md) | Convenções e fórmulas implementadas |
-| [DEAL_CASE.md](docs/DEAL_CASE.md) | Caso sintético e demonstrações de referência |
-| [PUBLIC_DATA.md](docs/PUBLIC_DATA.md) | CVM, datas e contrato de comparáveis |
-| [API_REFERENCE.md](docs/API_REFERENCE.md) | Funções públicas, inputs e unidades |
-| [VALIDATION.md](docs/VALIDATION.md) | Testes, evidência e limites do que foi verificado |
-| [RUNBOOK.md](docs/RUNBOOK.md) | Execução, customização e solução de erros |
-| [DEAL_PROCESS.md](docs/DEAL_PROCESS.md) | Etapas e controles da simulação |
-| [DUE_DILIGENCE.md](docs/DUE_DILIGENCE.md) | Earnings, NWC, dívida e riscos |
-| [DOCUMENTS_AND_PRESENTATIONS.md](docs/DOCUMENTS_AND_PRESENTATIONS.md) | Contratos dos materiais gerados |
-| [RESEARCH_SOURCES.md](docs/RESEARCH_SOURCES.md) | Referências metodológicas e fontes oficiais |
-| [CHANGELOG.md](CHANGELOG.md) | Histórico técnico da versão |
-| [templates/](templates/) | Estruturas de documentos para revisão |
-| [docs/evidence/](docs/evidence/) | Valores e validações reproduzíveis |
+| [RetentIQ](https://github.com/Yuri-Fernando/RetentIQ) | Usa este projeto como referência de domínio de modelagem financeira (DRE/BP/DFC, cenários) no módulo Retail FP&A |
+| [FinServe Digital Experience Platform](https://github.com/Yuri-Fernando/FinServe-Digital-Experience-Platform) | Domínio financeiro complementar, com a mesma preocupação de rastreabilidade de dados |
 
-## 🧹 Política de versionamento
+---
 
-O repositório contém código, testes, configurações, fixtures sintéticas, templates e documentação técnica selecionada.
+## 🤖 Autor
 
-O `.gitignore` exclui brainstorms, adendos, ideias, arquivos de preparação pessoal, ZIPs, caches, ambientes locais, credenciais, dados públicos brutos e pacotes gerados em `outputs/`. As imagens e evidências pequenas em `docs/` são seleções deliberadas para documentar o comportamento real.
+**Yuri Fernando Dubbern**
 
-## 📄 Licença
+Engenharia Elétrica · Ciência da Computação · Inteligência Artificial ·
+Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
 
-Este repositório ainda não possui uma licença de redistribuição definida. As referências públicas e os dados eventualmente importados mantêm suas condições próprias de uso. Nenhum dataset proprietário ou material de cliente integra a demonstração.
+[LinkedIn](https://www.linkedin.com/in/yuridubbern) · [GitHub](https://github.com/Yuri-Fernando) · [Lattes](http://lattes.cnpq.br/7151392692642166) · [Linktree](https://linktr.ee/yuri.f.dubbern)
+
+---
+
+## Licença
+
+Sem licença definida no repositório; todos os direitos reservados ao autor.
+
+As referências públicas e os dados eventualmente importados mantêm suas condições próprias de uso. Nenhum dataset proprietário ou material de cliente integra a demonstração.
