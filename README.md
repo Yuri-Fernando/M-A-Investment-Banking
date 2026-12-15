@@ -66,18 +66,19 @@ O ponto de partida foi uma pergunta técnica: **como transformar um caso de M&A 
 
 A implementação evoluiu a partir de um conjunto de demonstrações sintéticas conciliáveis. Primeiro vieram os controles contábeis; depois, o business plan, o DCF, os mecanismos de preço e os materiais. A apresentação foi construída sobre esse núcleo.
 
-```text
-Caso financeiro sintético
-        ↓
-Contratos de dados e conciliação
-        ↓
-LTM / QoE / business plan de três demonstrações
-        ↓
-Valuation / cenários / estrutura da transação
-        ↓
-Pacote de decisão com fontes e checksums
-        ↓
-Dashboard / Excel / PDF / PowerPoint / SQLite
+```mermaid
+flowchart TB
+    n0["Caso financeiro sintético"]
+    n1["Contratos de dados<br/>e conciliação"]
+    n2["LTM · QoE · business plan<br/>de três demonstrações"]
+    n3["Valuation · cenários<br/>estrutura da transação"]
+    n4["Pacote de decisão<br/>com fontes e checksums"]
+    n5["Dashboard · Excel · PDF<br/>PowerPoint · SQLite"]
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    n4 --> n5
 ```
 
 A decisão de usar uma empresa fictícia permite demonstrar o fluxo inteiro sem expor informações de clientes e sem atribuir dados privados a uma companhia real.
@@ -301,15 +302,23 @@ O máximo nominal do earn-out e seu PV esperado são valores distintos. Escrow n
 
 A máquina de estados permite somente os avanços previstos, com papel de revisor, ator, evidência e justificativa. A LOI depende de shortlist aprovada. O closing exige todos os gates e ausência de riscos altos pendentes.
 
-```text
-SCREENING
-  → VAL_DRAFT
-  → MARKETING_SIMULATED
-  → IOI_SIMULATED
-  → LOI_SIMULATED
-  → DD_SIMULATED
-  → SPA_NEGOTIATION_SIMULATED
-  → CLOSED_SIMULATED
+```mermaid
+flowchart TB
+    n0["SCREENING"]
+    n1["VAL_DRAFT"]
+    n2["MARKETING_SIMULATED"]
+    n3["IOI_SIMULATED"]
+    n4["LOI_SIMULATED"]
+    n5["DD_SIMULATED"]
+    n6["SPA_NEGOTIATION_SIMULATED"]
+    n7["CLOSED_SIMULATED"]
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    n4 --> n5
+    n5 --> n6
+    n6 --> n7
 ```
 
 O pacote padrão permanece em análise e com closing bloqueado. Datas futuras da timeline são **eventos planejados**, não transações executadas.
